@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'jf-openhuninn', 'jf-jhenghei', 'Noto Sans TC', 'PingFang TC', sans-serif;
+  --font-serif: 'Noto Serif TC', serif;
+  
+  --color-brand-cyan: #64EEEF;
+  --color-brand-yellow: #FCCE02;
+  --color-brand-pink: #FD7192;
+  --color-brand-grey: #E7E7E7;
+  
+  --color-bg-primary: #FAFDFD;
+  --color-text-main: #222222;
+  --color-text-muted: #5C5C5C;
+  
+  --color-border-subtle: #E7E7E7;
+}
+
+@layer utilities {
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-bg-primary text-text-main font-sans antialiased;
+  }
+  
+  /* Remove default input focus rings globally to match editorial style */
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+  }
+}

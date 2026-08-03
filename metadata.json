@@ -1,0 +1,6 @@
+{
+  "name": "好試發聲",
+  "description": "陪伴高中生成長的平台，提供工作坊、生涯探索、學長姐分享與學習資源。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
