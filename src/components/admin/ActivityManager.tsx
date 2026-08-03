@@ -24,6 +24,7 @@ export default function ActivityManager({
   const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null);
   const [aiRegPrompt, setAiRegPrompt] = useState('姓名、電話、勾選報名場次、其他建議或問題');
   const [aiFeedbackPrompt, setAiFeedbackPrompt] = useState('對活動內容的評分、學習收穫、對主辦單位的建議');
+  const [successToast, setSuccessToast] = useState<string | null>(null);
 
   const handleOpenModal = (act?: ExtendedActivity) => {
     if (act) {
@@ -96,10 +97,18 @@ export default function ActivityManager({
     saveStoredActivities(updated);
     setModalOpen(false);
     setEditingActivity(null);
+    setSuccessToast('✅ 活動儲存成功！變更已即時更新。');
+    setTimeout(() => setSuccessToast(null), 4000);
   };
 
   return (
     <div className="space-y-6">
+      {successToast && (
+        <div className="p-4 bg-emerald-50 border-2 border-emerald-500 rounded-2xl text-emerald-800 text-xs font-bold flex items-center justify-between shadow-xs animate-bounce">
+          <span className="flex items-center gap-2"><CheckCircle2 size={18} /> {successToast}</span>
+          <button onClick={() => setSuccessToast(null)} className="text-emerald-700 hover:text-emerald-900 font-black">×</button>
+        </div>
+      )}
       {/* Header Banner */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 bg-white rounded-2xl border-2 border-[#222222] shadow-[4px_4px_0_#222222]">
         <div>

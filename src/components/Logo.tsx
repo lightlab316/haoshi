@@ -1,4 +1,5 @@
 import React from 'react';
+import { getStoredHomepageConfig } from '../lib/dataStore';
 
 interface LogoProps {
   className?: string;
@@ -77,6 +78,9 @@ export function LogoIcon({ className = "w-8 h-8" }: { className?: string }) {
 }
 
 export default function Logo({ size = 'md', showText = true, className = "" }: LogoProps) {
+  const hpConfig = getStoredHomepageConfig();
+  const customLogo = hpConfig.logoImageUrl;
+
   const sizeMap = {
     sm: { icon: 'w-7 h-7', title: 'text-xl', sub: 'text-[10px]' },
     md: { icon: 'w-9 h-9', title: 'text-2xl', sub: 'text-xs' },
@@ -88,8 +92,12 @@ export default function Logo({ size = 'md', showText = true, className = "" }: L
 
   return (
     <div className={`flex items-center gap-3 group ${className}`}>
-      <div className="relative flex items-center justify-center p-1 bg-white rounded-2xl border-2 border-[#222222] shadow-[3px_3px_0_#222222] group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:shadow-[1px_1px_0_#222222] transition-all">
-        <LogoIcon className={currentSize.icon} />
+      <div className="relative flex items-center justify-center p-1 bg-white rounded-2xl border-2 border-[#222222] shadow-[3px_3px_0_#222222] group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:shadow-[1px_1px_0_#222222] transition-all overflow-hidden">
+        {customLogo ? (
+          <img src={customLogo} alt="Custom Logo" className={`${currentSize.icon} object-cover rounded-xl`} />
+        ) : (
+          <LogoIcon className={currentSize.icon} />
+        )}
       </div>
       
       {showText && (

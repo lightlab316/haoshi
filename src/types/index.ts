@@ -143,6 +143,7 @@ export interface HomepageBlock {
 }
 
 export interface HomepageConfig {
+  logoImageUrl?: string;
   heroBadge: string;
   heroTitle: string;
   heroHighlight: string;

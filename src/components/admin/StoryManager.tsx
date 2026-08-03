@@ -13,6 +13,7 @@ export default function StoryManager({ stories, setStories }: StoryManagerProps)
   const [modalOpen, setModalOpen] = useState(false);
   const [editingStory, setEditingStory] = useState<Partial<Story> | null>(null);
   const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null);
+  const [successToast, setSuccessToast] = useState<string | null>(null);
 
   const handleOpenModal = (st?: Story) => {
     if (st) {
@@ -59,10 +60,18 @@ export default function StoryManager({ stories, setStories }: StoryManagerProps)
     saveStoredStories(updated);
     setModalOpen(false);
     setEditingStory(null);
+    setSuccessToast('✅ 故事牆資料儲存成功！');
+    setTimeout(() => setSuccessToast(null), 4000);
   };
 
   return (
     <div className="space-y-6">
+      {successToast && (
+        <div className="p-4 bg-emerald-50 border-2 border-emerald-500 rounded-2xl text-emerald-800 text-xs font-bold flex items-center justify-between shadow-xs">
+          <span className="flex items-center gap-2"><CheckCircle2 size={18} /> {successToast}</span>
+          <button onClick={() => setSuccessToast(null)} className="text-emerald-700 hover:text-emerald-900 font-black">×</button>
+        </div>
+      )}
       {/* Header Banner */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 bg-white rounded-2xl border-2 border-[#222222] shadow-[4px_4px_0_#222222]">
         <div>

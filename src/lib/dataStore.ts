@@ -154,6 +154,7 @@ export const saveNotificationSettings = (settings: NotificationSettings) => {
 
 // HOMEPAGE CONFIG
 const defaultHomepageConfig: HomepageConfig = {
+  logoImageUrl: '',
   heroBadge: '陪伴高中生探索未來的平台',
   heroTitle: '陪伴高中生',
   heroHighlight: '探索未來亮點',

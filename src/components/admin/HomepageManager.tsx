@@ -76,6 +76,17 @@ export default function HomepageManager() {
         <div className="lg:col-span-7 space-y-6">
           <div className="bg-white rounded-2xl border border-[#E7E7E7] p-6 space-y-5">
             <h3 className="text-sm font-black text-[#222222] uppercase tracking-wider pb-3 border-b border-[#E7E7E7] flex items-center gap-2">
+              <Sparkles size={16} className="text-[#FD7192]" /> 網站 Logo 圖片設定 (Custom Site Logo)
+            </h3>
+            <ImageUploadField
+              label="上傳或貼上自訂 Logo 圖片 URL (留空則使用預設好試發聲徽章)"
+              value={config.logoImageUrl || ''}
+              onChange={(url) => handleHeroChange('logoImageUrl', url)}
+            />
+          </div>
+
+          <div className="bg-white rounded-2xl border border-[#E7E7E7] p-6 space-y-5">
+            <h3 className="text-sm font-black text-[#222222] uppercase tracking-wider pb-3 border-b border-[#E7E7E7] flex items-center gap-2">
               <Sparkles size={16} className="text-[#FD7192]" /> Hero 主視覺與 Banner 文案
             </h3>
 
